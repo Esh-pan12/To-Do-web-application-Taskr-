@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Taskr — Do What Matters</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Background grid -->
+  <div class="bg-grid"></div>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-icon">✦</span>
+      <span class="brand-name">Taskr</span>
+    </div>
+
+    <nav class="filters">
+      <p class="filter-label">VIEW</p>
+      <button class="filter-btn active" data-filter="all">All Tasks</button>
+      <button class="filter-btn" data-filter="pending">Pending</button>
+      <button class="filter-btn" data-filter="in-progress">In Progress</button>
+      <button class="filter-btn" data-filter="completed">Completed</button>
+    </nav>
+
+    <div class="priority-filters">
+      <p class="filter-label">PRIORITY</p>
+      <button class="filter-btn" data-priority="all">All</button>
+      <button class="filter-btn" data-priority="high"><span class="dot high"></span>High</button>
+      <button class="filter-btn" data-priority="medium"><span class="dot medium"></span>Medium</button>
+      <button class="filter-btn" data-priority="low"><span class="dot low"></span>Low</button>
+    </div>
+
+    <div class="stats-panel">
+      <p class="filter-label">OVERVIEW</p>
+      <div class="stat-row"><span>Total</span><span class="stat-val" id="stat-total">0</span></div>
+      <div class="stat-row"><span>Pending</span><span class="stat-val" id="stat-pending">0</span></div>
+      <div class="stat-row"><span>In Progress</span><span class="stat-val" id="stat-inprogress">0</span></div>
+      <div class="stat-row"><span>Done</span><span class="stat-val done" id="stat-done">0</span></div>
+      <div class="progress-bar-wrap">
+        <div class="progress-bar" id="progress-bar"></div>
+      </div>
+      <p class="progress-label" id="progress-label">0% complete</p>
+    </div>
+
+    <button class="clear-btn" id="clear-completed">Clear Completed</button>
+  </aside>
+
+  <!-- Main -->
+  <main class="main">
+    <header class="top-bar">
+      <div class="search-wrap">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+        </svg>
+        <input type="text" id="search-input" placeholder="Search tasks..." />
+      </div>
+      <button class="add-btn" id="open-modal">+ New Task</button>
+    </header>
+
+    <div class="task-grid" id="task-list">
+      <!-- Tasks rendered here -->
+    </div>
+
+    <div class="empty-state" id="empty-state" style="display:none">
+      <div class="empty-icon">◎</div>
+      <p>No tasks found</p>
+      <span>Add your first task or adjust filters</span>
+    </div>
+  </main>
+
+  <!-- Modal -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal" id="modal">
+      <div class="modal-header">
+        <h2 id="modal-title">New Task</h2>
+        <button class="modal-close" id="close-modal">✕</button>
+      </div>
+
+      <form id="task-form" onsubmit="return false">
+        <input type="hidden" id="task-id" />
+
+        <div class="form-group">
+          <label>Title <span class="req">*</span></label>
+          <input type="text" id="input-title" placeholder="What needs to be done?" maxlength="200" />
+        </div>
+
+        <div class="form-group">
+          <label>Description</label>
+          <textarea id="input-desc" placeholder="Add details, notes, links..." rows="3" maxlength="1000"></textarea>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Status</label>
+            <select id="input-status">
+              <option value="pending">Pending</option>
+              <option value="in-progress">In Progress</option>
+              <option value="completed">Completed</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Priority</label>
+            <select id="input-priority">
+              <option value="low">Low</option>
+              <option value="medium" selected>Medium</option>
+              <option value="high">High</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Due Date</label>
+            <input type="date" id="input-due" />
+          </div>
+          <div class="form-group">
+            <label>Tags <span class="hint">(comma separated)</span></label>
+            <input type="text" id="input-tags" placeholder="design, frontend, bug" />
+          </div>
+        </div>
+
+        <div class="form-error" id="form-error"></div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn-cancel" id="cancel-modal">Cancel</button>
+          <button type="submit" class="btn-save" id="save-task">Save Task</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
